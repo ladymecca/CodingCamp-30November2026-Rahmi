@@ -7,11 +7,21 @@
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+  
+  <body>
+  <button id="theme-btn" class="btn" type="button" style="position: fixed; top: 20px; right: 20px; z-index: 100;">Night Mode</button>
   <main class="dashboard">
-    <section id="greeting" class="card greeting" aria-label="Greeting">
+
+  <main class="dashboard">
+       <section id="greeting" class="card greeting" aria-label="Greeting">
       <h1 id="greeting-text">Good Morning, My Dear</h1>
       <div id="clock" class="clock">00:00:00</div>
       <div id="date" class="date">&nbsp;</div>
+      
+      <form id="name-form" class="name-form" style="margin-top: 10px;">
+        <input id="name-input" type="text" placeholder="Change name..." aria-label="Custom name" autocomplete="off">
+        <button type="submit" class="btn">Save</button>
+      </form>
     </section>
 
     <section id="timer" class="card timer" aria-label="Pomodoro Timer">
