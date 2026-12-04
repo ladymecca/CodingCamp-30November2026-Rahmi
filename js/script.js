@@ -206,7 +206,7 @@ window.App.timerTransition = timerTransition;
  * Greeting module (Requirements 1.1–1.6, Task 3.1)
  *
  * - Renders the clock ("HH:MM:SS"), the date ("DayName, D MonthName YYYY")
- *   and the greeting ("Good Morning" / "Good Afternoon" / "Good Evening")
+ *   and the greeting ("Good Morning, My Dear" / "Good Afternoon, My Dear" / "Good Evening, My Dear")
  *   into #clock, #date and #greeting-text.
  * - Renders immediately on load (first paint without waiting a second),
  *   then keeps the clock ticking every 1000ms (Requirement 1.6).
