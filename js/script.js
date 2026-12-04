@@ -127,9 +127,9 @@ const formatDate = (date) =>
 // 4–11 -> "Good Morning, My Dear", 12–17 -> "Good Afternoon, My Dear", else "Good Evening, My Dear"
 // (Requirements 1.3, 1.4, 1.5)
 const greetingForHour = (hour) => {
-  if (hour >= 4 && hour <= 11) return 'Good Morning';
-  if (hour >= 12 && hour <= 17) return 'Good Afternoon';
-  return 'Good Evening';
+  if (hour >= 4 && hour <= 11) return 'Good Morning, My Dear';
+  if (hour >= 12 && hour <= 17) return 'Good Afternoon, My Dear';
+  return 'Good Evening, My Dear';
 };
 
 // "MM:SS", zero-padded; 1500 -> "25:00", 0 -> "00:00" (Requirements 2.1, 2.2)
