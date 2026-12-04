@@ -14,6 +14,53 @@
 
   <main class="dashboard">
        <section id="greeting" class="card greeting" aria-label="Greeting, My Dear">
+
+      <div class="koala-buddy" aria-label="Cute koala munching eucalyptus leaves" title="Munch munch!">
+        <svg viewBox="0 0 140 120" width="115" height="98">
+          <!-- Fluffy Ears -->
+          <circle cx="34" cy="48" r="21" fill="#8e949e" />
+          <circle cx="34" cy="48" r="12" fill="#e6c8c3" />
+          <circle cx="106" cy="48" r="21" fill="#8e949e" />
+          <circle cx="106" cy="48" r="12" fill="#e6c8c3" />
+
+          <!-- Koala Head -->
+          <ellipse cx="70" cy="64" rx="38" ry="33" fill="#9ea4ae" />
+          
+          <!-- Rosy Cheeks -->
+          <ellipse cx="46" cy="70" rx="7" ry="4" fill="#e89a95" opacity="0.65" />
+          <ellipse cx="94" cy="70" rx="7" ry="4" fill="#e89a95" opacity="0.65" />
+
+          <!-- Blinking Eyes -->
+          <g class="koala-eyes">
+            <circle cx="53" cy="58" r="4.5" fill="#2d2420" />
+            <circle cx="54.5" cy="56.5" r="1.5" fill="#ffffff" />
+            <circle cx="87" cy="58" r="4.5" fill="#2d2420" />
+            <circle cx="88.5" cy="56.5" r="1.5" fill="#ffffff" />
+          </g>
+
+          <!-- Cute Chewing Mouth -->
+          <path class="koala-mouth" d="M 63 78 Q 70 84 77 78" stroke="#3b2f2a" stroke-width="2.5" fill="none" stroke-linecap="round" />
+
+          <!-- Big Oval Koala Nose -->
+          <ellipse cx="70" cy="66" rx="8" ry="11" fill="#3b3330" />
+          <ellipse cx="67.5" cy="62" rx="2.2" ry="3.5" fill="#736661" />
+
+          <!-- Moving Eucalyptus Branch & Leaves -->
+          <g class="eucalyptus-branch">
+            <!-- Stem -->
+            <path d="M 105 98 Q 88 86 73 79" stroke="#6b8e55" stroke-width="3" fill="none" stroke-linecap="round" />
+            <!-- Leaves -->
+            <ellipse cx="76" cy="77" rx="8" ry="4.5" transform="rotate(-25 76 77)" fill="#7ca963" />
+            <ellipse cx="87" cy="81" rx="9" ry="5" transform="rotate(20 87 81)" fill="#8ab870" />
+            <ellipse cx="91" cy="91" rx="9" ry="5" transform="rotate(-35 91 91)" fill="#6f9c57" />
+            <ellipse cx="101" cy="89" rx="8" ry="4.5" transform="rotate(15 101 89)" fill="#8ab870" />
+          </g>
+
+          <!-- Little Paw Holding Branch -->
+          <ellipse class="koala-paw" cx="92" cy="93" rx="11" ry="8" fill="#8e949e" />
+        </svg>
+      </div>
+         
       <h1 id="greeting-text">Good Morning, My Dear</h1>
       <div id="clock" class="clock">00:00:00</div>
       <div id="date" class="date">&nbsp;</div>
