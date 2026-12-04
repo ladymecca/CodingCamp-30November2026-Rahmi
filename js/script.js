@@ -812,15 +812,15 @@ function playSound(type) {
   stopAllSounds();
   initAudio();
 
-  // 1. WARM MUSICAL HUM (Cozy Chord Pad)
+  // 1. WARM MUSICAL HUM (Audible on both phone speakers & headphones)
   if (type === "warm") {
-    const freqs = [130.81, 164.81, 196.00, 246.94]; // Warm C Major 7th chord
+    const freqs = [220.00, 277.18, 329.63, 415.30]; // Warm A Major 7th chord
     freqs.forEach(freq => {
       const osc = audioCtx.createOscillator();
       const oscGain = audioCtx.createGain();
-      osc.type = "sine";
+      osc.type = "triangle"; // Richer harmonics so phone speakers play it clearly
       osc.frequency.value = freq;
-      oscGain.gain.value = 0.08; // Soft, gentle volume
+      oscGain.gain.value = 0.15;
       osc.connect(oscGain);
       oscGain.connect(masterGain);
       osc.start();
@@ -841,28 +841,26 @@ function playSound(type) {
     const white = Math.random() * 2 - 1;
 
     if (type === "white") {
-      output[i] = white * 0.15;
+      output[i] = white * 0.18;
     } else if (type === "pink") {
-      // Paul Kellet's pink noise filter (sounds like soft rain)
       b0 = 0.99886 * b0 + white * 0.0555179;
       b1 = 0.99332 * b1 + white * 0.0750759;
       b2 = 0.96900 * b2 + white * 0.1538520;
       b3 = 0.86650 * b3 + white * 0.3104856;
       b4 = 0.55000 * b4 + white * 0.5329522;
       b5 = -0.7616 * b5 - white * 0.0168980;
-      output[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + white * 0.5362) * 0.04;
+      output[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + white * 0.5362) * 0.14; // Boosted 3.5x
       b6 = white * 0.115926;
     } else if (type === "brown") {
       output[i] = (lastOut + (0.02 * white)) / 1.02;
       lastOut = output[i];
-      output[i] *= 0.8;
+      output[i] *= 0.9;
     } else if (type === "fireplace") {
-      // Deep warm rumble + random cozy wood pops
-      output[i] = (lastOut + (0.015 * white)) / 1.015;
+      output[i] = (lastOut + (0.02 * white)) / 1.02;
       lastOut = output[i];
-      output[i] *= 0.6;
-      if (Math.random() < 0.0004) {
-        output[i] += (Math.random() * 2 - 1) * 0.45; // Wood crackle
+      output[i] *= 0.95; // Boosted rumble
+      if (Math.random() < 0.001) {
+        output[i] += (Math.random() * 2 - 1) * 0.8; // Crisp wood crackles
       }
     }
   }
