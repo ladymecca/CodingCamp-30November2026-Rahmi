@@ -780,72 +780,113 @@ window.addEventListener("DOMContentLoaded", function () {
   setTimeout(applyCustomName, 50);
 });
 
-// --- FOCUS SOUNDS (WHITE NOISE, BROWN NOISE, CLASSICAL) ---
+// --- FOCUS SOUNDS (PURE WEB AUDIO - NO EXTERNAL FILES) ---
 let audioCtx = null;
-let noiseNode = null;
-let gainNode = null;
+let activeNodes = [];
+let masterGain = null;
 
 function stopAllSounds() {
-  if (noiseNode) {
-    noiseNode.stop();
-    noiseNode.disconnect();
-    noiseNode = null;
-  }
-  const classicalDiv = document.getElementById("classical-player");
-  if (classicalDiv) classicalDiv.style.display = "none";
+  activeNodes.forEach(node => {
+    try {
+      if (node.stop) node.stop();
+      node.disconnect();
+    } catch (e) {}
+  });
+  activeNodes = [];
 }
 
-function playNoise(type) {
-  stopAllSounds();
-  
+function initAudio() {
   if (!audioCtx) {
     audioCtx = new (window.AudioContext || window.webkitAudioContext)();
   }
-  
-  const bufferSize = 2 * audioCtx.sampleRate;
+  if (audioCtx.state === "suspended") {
+    audioCtx.resume();
+  }
+  masterGain = audioCtx.createGain();
+  const volSlider = document.getElementById("sound-volume");
+  masterGain.gain.value = volSlider ? parseFloat(volSlider.value) : 0.3;
+  masterGain.connect(audioCtx.destination);
+}
+
+function playSound(type) {
+  stopAllSounds();
+  initAudio();
+
+  // 1. WARM MUSICAL HUM (Cozy Chord Pad)
+  if (type === "warm") {
+    const freqs = [130.81, 164.81, 196.00, 246.94]; // Warm C Major 7th chord
+    freqs.forEach(freq => {
+      const osc = audioCtx.createOscillator();
+      const oscGain = audioCtx.createGain();
+      osc.type = "sine";
+      osc.frequency.value = freq;
+      oscGain.gain.value = 0.08; // Soft, gentle volume
+      osc.connect(oscGain);
+      oscGain.connect(masterGain);
+      osc.start();
+      activeNodes.push(osc, oscGain);
+    });
+    return;
+  }
+
+  // 2. NOISE-BASED SOUNDS (White, Pink, Brown, Fireplace)
+  const bufferSize = 3 * audioCtx.sampleRate;
   const noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
   const output = noiseBuffer.getChannelData(0);
-  
+
+  let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
   let lastOut = 0.0;
+
   for (let i = 0; i < bufferSize; i++) {
     const white = Math.random() * 2 - 1;
+
     if (type === "white") {
-      output[i] = white * 0.15; // Scaled down so it isn't harsh
+      output[i] = white * 0.15;
+    } else if (type === "pink") {
+      // Paul Kellet's pink noise filter (sounds like soft rain)
+      b0 = 0.99886 * b0 + white * 0.0555179;
+      b1 = 0.99332 * b1 + white * 0.0750759;
+      b2 = 0.96900 * b2 + white * 0.1538520;
+      b3 = 0.86650 * b3 + white * 0.3104856;
+      b4 = 0.55000 * b4 + white * 0.5329522;
+      b5 = -0.7616 * b5 - white * 0.0168980;
+      output[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + white * 0.5362) * 0.04;
+      b6 = white * 0.115926;
     } else if (type === "brown") {
       output[i] = (lastOut + (0.02 * white)) / 1.02;
       lastOut = output[i];
-      output[i] *= 0.8; // Boost brown noise volume slightly
+      output[i] *= 0.8;
+    } else if (type === "fireplace") {
+      // Deep warm rumble + random cozy wood pops
+      output[i] = (lastOut + (0.015 * white)) / 1.015;
+      lastOut = output[i];
+      output[i] *= 0.6;
+      if (Math.random() < 0.0004) {
+        output[i] += (Math.random() * 2 - 1) * 0.45; // Wood crackle
+      }
     }
   }
 
-  noiseNode = audioCtx.createBufferSource();
+  const noiseNode = audioCtx.createBufferSource();
   noiseNode.buffer = noiseBuffer;
   noiseNode.loop = true;
-
-  gainNode = audioCtx.createGain();
-  const volSlider = document.getElementById("sound-volume");
-  gainNode.gain.value = volSlider ? volSlider.value : 0.3;
-
-  noiseNode.connect(gainNode);
-  gainNode.connect(audioCtx.destination);
+  noiseNode.connect(masterGain);
   noiseNode.start(0);
+  activeNodes.push(noiseNode);
 }
 
 // Button listeners
-document.getElementById("btn-white")?.addEventListener("click", () => playNoise("white"));
-document.getElementById("btn-brown")?.addEventListener("click", () => playNoise("brown"));
-
-document.getElementById("btn-classical")?.addEventListener("click", () => {
-  stopAllSounds();
-  const classicalDiv = document.getElementById("classical-player");
-  if (classicalDiv) classicalDiv.style.display = "block";
-});
-
+document.getElementById("btn-white")?.addEventListener("click", () => playSound("white"));
+document.getElementById("btn-pink")?.addEventListener("click", () => playSound("pink"));
+document.getElementById("btn-brown")?.addEventListener("click", () => playSound("brown"));
+document.getElementById("btn-fireplace")?.addEventListener("click", () => playSound("fireplace"));
+document.getElementById("btn-warm")?.addEventListener("click", () => playSound("warm"));
 document.getElementById("btn-stop-sound")?.addEventListener("click", stopAllSounds);
 
-// Live volume control for white/brown noise
+// Live volume control
 document.getElementById("sound-volume")?.addEventListener("input", (e) => {
-  if (gainNode) {
-    gainNode.gain.value = e.target.value;
+  if (masterGain) {
+    masterGain.gain.value = parseFloat(e.target.value);
   }
 });
+
