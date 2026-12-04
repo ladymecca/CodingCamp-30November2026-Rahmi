@@ -183,3 +183,192 @@ body.dark-mode .btn {
   color: #000000 !important;
 }
 
+/* --- GOOGLE FONTS FOR A COZY EDITORIAL & ROMANTIC FEEL --- */
+@import url('https://googleapis.com');
+
+:root {
+  --bg-overlay: linear-gradient(135deg, rgba(253, 245, 235, 0.84), rgba(244, 226, 206, 0.88));
+  --card-bg: rgba(255, 250, 244, 0.86);
+  --card-border: rgba(219, 191, 164, 0.65);
+  --text-main: #4a3525;
+  --text-muted: #8a6d56;
+  --accent: #c56e4b;       /* Warm terracotta rose */
+  --accent-hover: #a85636;
+  --input-bg: #fffcf8;
+  --shadow: 0 12px 32px rgba(112, 72, 42, 0.10);
+}
+
+body.dark-mode {
+  --bg-overlay: linear-gradient(135deg, rgba(26, 17, 13, 0.88), rgba(18, 11, 8, 0.92));
+  --card-bg: rgba(42, 28, 22, 0.85);
+  --card-border: rgba(110, 77, 58, 0.45);
+  --text-main: #f4e6d8;
+  --text-muted: #bfa38c;
+  --accent: #d98a5b;       /* Glowing candlelight amber */
+  --accent-hover: #e89c6e;
+  --input-bg: #32211a;
+  --shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 24px 16px;
+  min-height: 100vh;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  color: var(--text-main);
+  background: 
+    var(--bg-overlay),
+    url('https://unsplash.com') center/cover fixed no-repeat;
+  transition: background 0.5s ease, color 0.5s ease;
+}
+
+/* Center the dashboard with generous breathing room */
+.dashboard {
+  max-width: 680px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Soft Frosted-Linen Cards */
+.card {
+  background: var(--card-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--card-border);
+  border-radius: 20px;
+  padding: 24px 28px;
+  box-shadow: var(--shadow);
+  transition: all 0.4s ease;
+}
+
+/* Romantic Serif Headings */
+h1, h2 {
+  font-family: 'Lora', Georgia, serif;
+  font-weight: 600;
+  color: var(--accent);
+  margin-top: 0;
+  letter-spacing: -0.01em;
+}
+
+h1 {
+  font-size: 1.85rem;
+  margin-bottom: 6px;
+}
+
+h2 {
+  font-size: 1.25rem;
+  margin-bottom: 14px;
+}
+
+/* Clock & Pomodoro Display */
+.clock, .timer-display {
+  font-family: 'Lora', Georgia, serif;
+  font-size: 2.6rem;
+  font-weight: 600;
+  color: var(--text-main);
+  letter-spacing: 0.03em;
+  margin: 8px 0;
+}
+
+.date {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  margin-bottom: 12px;
+}
+
+/* Cohesive Warm Buttons (Overrides default green/red/blue buttons) */
+.btn, button {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 500;
+  background-color: var(--accent) !important;
+  color: #fffaf5 !important;
+  border: none !important;
+  border-radius: 12px !important;
+  padding: 9px 16px !important;
+  cursor: pointer;
+  box-shadow: 0 3px 10px rgba(197, 110, 75, 0.22);
+  transition: transform 0.15s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+body.dark-mode .btn, 
+body.dark-mode button {
+  color: #1f130d !important;
+  font-weight: 600;
+}
+
+.btn:hover, button:hover {
+  background-color: var(--accent-hover) !important;
+  transform: translateY(-1px);
+}
+
+.btn:active, button:active {
+  transform: translateY(0);
+}
+
+/* Soft Outlined Secondary Buttons (Stop / Reset) */
+#btn-stop-sound, .btn-reset, .btn-stop {
+  background-color: transparent !important;
+  color: var(--accent) !important;
+  border: 1.5px solid var(--accent) !important;
+  box-shadow: none !important;
+}
+
+#btn-stop-sound:hover, .btn-reset:hover, .btn-stop:hover {
+  background-color: rgba(197, 110, 75, 0.12) !important;
+}
+
+/* Cozy Text Inputs */
+input[type="text"], input[type="url"] {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.92rem;
+  background-color: var(--input-bg) !important;
+  color: var(--text-main) !important;
+  border: 1px solid var(--card-border) !important;
+  border-radius: 12px !important;
+  padding: 10px 14px !important;
+  outline: none;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+input[type="text"]:focus, input[type="url"]:focus {
+  border-color: var(--accent) !important;
+  box-shadow: 0 0 0 3px rgba(197, 110, 75, 0.18);
+}
+
+/* Warm Accent Volume Slider */
+input[type="range"] {
+  accent-color: var(--accent);
+  cursor: pointer;
+  vertical-align: middle;
+}
+
+/* To-Do & Quick Links Lists */
+ul {
+  list-style: none;
+  padding: 0;
+  margin: 14px 0 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+li {
+  background: rgba(255, 255, 255, 0.45);
+  border: 1px solid var(--card-border);
+  border-radius: 12px;
+  padding: 10px 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+body.dark-mode li {
+  background: rgba(25, 16, 12, 0.45);
+}
