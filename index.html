@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Start Page</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="dashboard">
+    <section id="greeting" class="card greeting" aria-label="Greeting">
+      <h1 id="greeting-text">Good Morning</h1>
+      <div id="clock" class="clock">00:00:00</div>
+      <div id="date" class="date">&nbsp;</div>
+    </section>
+
+    <section id="timer" class="card timer" aria-label="Focus Timer">
+      <h2>Focus Timer</h2>
+      <div id="timer-display" class="timer-display">25:00</div>
+      <div class="timer-controls">
+        <button id="timer-start" class="btn btn-start" type="button">Start</button>
+        <button id="timer-stop" class="btn btn-stop" type="button">Stop</button>
+        <button id="timer-reset" class="btn btn-reset" type="button">Reset</button>
+      </div>
+    </section>
+
+    <section id="todo" class="card todo" aria-label="To-Do List">
+      <h2>To-Do</h2>
+      <form id="todo-form" class="todo-form">
+        <input id="todo-input" type="text" placeholder="Add a task..." aria-label="New task" autocomplete="off">
+        <button type="submit" class="btn">Add</button>
+      </form>
+      <ul id="todo-list" class="todo-list" aria-live="polite"></ul>
+    </section>
+
+    <section id="links" class="card links" aria-label="Quick Links">
+      <h2>Quick Links</h2>
+      <form id="link-form" class="link-form">
+        <input id="link-name" type="text" placeholder="Name" aria-label="Link name" autocomplete="off">
+        <input id="link-url" type="url" placeholder="https://..." aria-label="Link URL" autocomplete="off">
+        <button type="submit" class="btn">Add</button>
+      </form>
+      <ul id="link-list" class="link-list" aria-live="polite"></ul>
+    </section>
+  </main>
+  <script src="js/script.js"></script>
+</body>
+</html>

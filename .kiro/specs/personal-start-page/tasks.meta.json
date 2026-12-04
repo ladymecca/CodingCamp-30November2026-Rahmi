@@ -1,0 +1,203 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1.1 Build `index.html` page structure": [
+      {
+        "executionId": "14822fba-bb41-4c4e-8b7d-4f262d6f0c94",
+        "chatSessionId": "sess_d562ef48-6bd0-4361-9ebc-604a5599082c",
+        "timestamp": 1796345374302
+      },
+      {
+        "executionId": "14822fba-bb41-4c4e-8b7d-4f262d6f0c94",
+        "chatSessionId": "sess_d562ef48-6bd0-4361-9ebc-604a5599082c",
+        "timestamp": 1796345409563
+      }
+    ],
+    "1.2 Style the dashboard in `css/style.css`": [
+      {
+        "executionId": "14822fba-bb41-4c4e-8b7d-4f262d6f0c94",
+        "chatSessionId": "sess_d562ef48-6bd0-4361-9ebc-604a5599082c",
+        "timestamp": 1796345412728
+      },
+      {
+        "executionId": "14822fba-bb41-4c4e-8b7d-4f262d6f0c94",
+        "chatSessionId": "sess_d562ef48-6bd0-4361-9ebc-604a5599082c",
+        "timestamp": 1796345466981
+      }
+    ],
+    "1.3 Verify file structure constraints": [
+      {
+        "executionId": "14822fba-bb41-4c4e-8b7d-4f262d6f0c94",
+        "chatSessionId": "sess_d562ef48-6bd0-4361-9ebc-604a5599082c",
+        "timestamp": 1796345471716
+      },
+      {
+        "executionId": "14822fba-bb41-4c4e-8b7d-4f262d6f0c94",
+        "chatSessionId": "sess_d562ef48-6bd0-4361-9ebc-604a5599082c",
+        "timestamp": 1796345509491
+      }
+    ],
+    "1. Create the HTML skeleton and CSS foundation": [
+      {
+        "executionId": "14822fba-bb41-4c4e-8b7d-4f262d6f0c94",
+        "chatSessionId": "sess_d562ef48-6bd0-4361-9ebc-604a5599082c",
+        "timestamp": 1796345509535
+      }
+    ],
+    "2.1 Implement formatting and classification functions": [
+      {
+        "executionId": "7a114a6c-8282-4595-93bb-5e7853df1b17",
+        "chatSessionId": "sess_9a2c6a63-f20e-48b9-aa44-65ec702fecb8",
+        "timestamp": 1796345753884
+      },
+      {
+        "executionId": "7a114a6c-8282-4595-93bb-5e7853df1b17",
+        "chatSessionId": "sess_9a2c6a63-f20e-48b9-aa44-65ec702fecb8",
+        "timestamp": 1796345891608
+      }
+    ],
+    "2.2 Implement the timer state machine": [
+      {
+        "executionId": "7a114a6c-8282-4595-93bb-5e7853df1b17",
+        "chatSessionId": "sess_9a2c6a63-f20e-48b9-aa44-65ec702fecb8",
+        "timestamp": 1796345753930
+      },
+      {
+        "executionId": "7a114a6c-8282-4595-93bb-5e7853df1b17",
+        "chatSessionId": "sess_9a2c6a63-f20e-48b9-aa44-65ec702fecb8",
+        "timestamp": 1796345891673
+      }
+    ],
+    "2.3 Implement the storage helper": [
+      {
+        "executionId": "7a114a6c-8282-4595-93bb-5e7853df1b17",
+        "chatSessionId": "sess_9a2c6a63-f20e-48b9-aa44-65ec702fecb8",
+        "timestamp": 1796345753981
+      },
+      {
+        "executionId": "7a114a6c-8282-4595-93bb-5e7853df1b17",
+        "chatSessionId": "sess_9a2c6a63-f20e-48b9-aa44-65ec702fecb8",
+        "timestamp": 1796345891710
+      }
+    ],
+    "2. Implement shared pure-logic utilities and the storage helper": [
+      {
+        "executionId": "7a114a6c-8282-4595-93bb-5e7853df1b17",
+        "chatSessionId": "sess_9a2c6a63-f20e-48b9-aa44-65ec702fecb8",
+        "timestamp": 1796345891736
+      }
+    ],
+    "3.1 Implement the Greeting module": [
+      {
+        "executionId": "9e0ee3ee-a43f-47f6-955d-de97b42c685f",
+        "chatSessionId": "sess_558755d0-2cc5-47a9-9ee4-273b3f0a81ba",
+        "timestamp": 1796345945830
+      },
+      {
+        "executionId": "9e0ee3ee-a43f-47f6-955d-de97b42c685f",
+        "chatSessionId": "sess_558755d0-2cc5-47a9-9ee4-273b3f0a81ba",
+        "timestamp": 1796346964513
+      }
+    ],
+    "3.2 Implement the Focus Timer module": [
+      {
+        "executionId": "9e0ee3ee-a43f-47f6-955d-de97b42c685f",
+        "chatSessionId": "sess_558755d0-2cc5-47a9-9ee4-273b3f0a81ba",
+        "timestamp": 1796345945886
+      },
+      {
+        "executionId": "9e0ee3ee-a43f-47f6-955d-de97b42c685f",
+        "chatSessionId": "sess_558755d0-2cc5-47a9-9ee4-273b3f0a81ba",
+        "timestamp": 1796346964563
+      }
+    ],
+    "3. Implement the Greeting and Focus Timer modules": [
+      {
+        "executionId": "9e0ee3ee-a43f-47f6-955d-de97b42c685f",
+        "chatSessionId": "sess_558755d0-2cc5-47a9-9ee4-273b3f0a81ba",
+        "timestamp": 1796346964596
+      }
+    ],
+    "4. Implement the To-Do List module": [
+      {
+        "executionId": "9230a7d5-6a5a-411e-a2a5-f3e5139e8825",
+        "chatSessionId": "sess_575ee283-729b-4fbc-bca8-79beda978e16",
+        "timestamp": 1796347041875
+      }
+    ],
+    "5. Implement the Quick Links module": [
+      {
+        "executionId": "0cfa867c-c66b-46d0-b64a-6724baa9d8d0",
+        "chatSessionId": "sess_a0f57773-4075-433e-b322-97c4ce9885d2",
+        "timestamp": 1796347408764
+      },
+      {
+        "executionId": "0cfa867c-c66b-46d0-b64a-6724baa9d8d0",
+        "chatSessionId": "sess_a0f57773-4075-433e-b322-97c4ce9885d2",
+        "timestamp": 1796347463218
+      }
+    ],
+    "5.1 Implement pure link operations": [
+      {
+        "executionId": "0cfa867c-c66b-46d0-b64a-6724baa9d8d0",
+        "chatSessionId": "sess_a0f57773-4075-433e-b322-97c4ce9885d2",
+        "timestamp": 1796347474642
+      }
+    ],
+    "5.2 Implement Quick Links DOM wiring and persistence": [
+      {
+        "executionId": "0cfa867c-c66b-46d0-b64a-6724baa9d8d0",
+        "chatSessionId": "sess_a0f57773-4075-433e-b322-97c4ce9885d2",
+        "timestamp": 1796347479510
+      },
+      {
+        "executionId": "0cfa867c-c66b-46d0-b64a-6724baa9d8d0",
+        "chatSessionId": "sess_a0f57773-4075-433e-b322-97c4ce9885d2",
+        "timestamp": 1796347484920
+      }
+    ],
+    "6.1 Wire all modules together and verify integration": [
+      {
+        "executionId": "2e628a31-90fb-4480-85c2-59069ca8ddb5",
+        "chatSessionId": "sess_fa190cac-9186-472b-95b6-4942413166ef",
+        "timestamp": 1796347594864
+      },
+      {
+        "executionId": "2e628a31-90fb-4480-85c2-59069ca8ddb5",
+        "chatSessionId": "sess_fa190cac-9186-472b-95b6-4942413166ef",
+        "timestamp": 1796351175933
+      }
+    ],
+    "6.3 Run structural smoke checks": [
+      {
+        "executionId": "2e628a31-90fb-4480-85c2-59069ca8ddb5",
+        "chatSessionId": "sess_fa190cac-9186-472b-95b6-4942413166ef",
+        "timestamp": 1796351182338
+      },
+      {
+        "executionId": "2e628a31-90fb-4480-85c2-59069ca8ddb5",
+        "chatSessionId": "sess_fa190cac-9186-472b-95b6-4942413166ef",
+        "timestamp": 1796351362536
+      }
+    ],
+    "6.4 Manual browser verification checklist": [
+      {
+        "executionId": "2e628a31-90fb-4480-85c2-59069ca8ddb5",
+        "chatSessionId": "sess_fa190cac-9186-472b-95b6-4942413166ef",
+        "timestamp": 1796351367589
+      },
+      {
+        "executionId": "2e628a31-90fb-4480-85c2-59069ca8ddb5",
+        "chatSessionId": "sess_fa190cac-9186-472b-95b6-4942413166ef",
+        "timestamp": 1796352102420
+      }
+    ],
+    "6. Checkpoint - Integration and full verification": [
+      {
+        "executionId": "2e628a31-90fb-4480-85c2-59069ca8ddb5",
+        "chatSessionId": "sess_fa190cac-9186-472b-95b6-4942413166ef",
+        "timestamp": 1796352102501
+      }
+    ]
+  }
+}
