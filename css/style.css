@@ -242,3 +242,52 @@ body.dark-mode .link-item {
     flex-basis: 100%;
   }
 }
+
+/* --- CUTE MUNCHING KOALA ANIMATION --- */
+.koala-buddy {
+  display: inline-block;
+  margin-bottom: 4px;
+  animation: koalaSway 4s ease-in-out infinite;
+  transform-origin: bottom center;
+  cursor: pointer;
+}
+
+.eucalyptus-branch {
+  animation: leafNibble 0.9s ease-in-out infinite;
+  transform-origin: 105px 98px;
+}
+
+.koala-paw {
+  animation: leafNibble 0.9s ease-in-out infinite;
+  transform-origin: 105px 98px;
+}
+
+.koala-mouth {
+  animation: mouthChew 0.9s ease-in-out infinite;
+  transform-origin: 70px 80px;
+}
+
+.koala-eyes {
+  animation: koalaBlink 4.5s infinite;
+  transform-origin: 70px 58px;
+}
+
+@keyframes koalaSway {
+  0%, 100% { transform: rotate(-2deg); }
+  50% { transform: rotate(2deg); }
+}
+
+@keyframes leafNibble {
+  0%, 100% { transform: rotate(0deg) translateY(0px); }
+  50% { transform: rotate(-5deg) translateY(-2px); }
+}
+
+@keyframes mouthChew {
+  0%, 100% { transform: scaleY(1); }
+  50% { transform: scaleY(0.55); }
+}
+
+@keyframes koalaBlink {
+  0%, 92%, 100% { transform: scaleY(1); }
+  95% { transform: scaleY(0.1); }
+}
