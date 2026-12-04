@@ -36,22 +36,16 @@
 
     <section id="ambient" class="card ambient" aria-label="Focus Sounds">
       <h2>Focus Sounds</h2>
-      <div class="sound-controls" style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px;">
+      <div class="sound-controls" style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px;">
         <button id="btn-white" class="btn" type="button">White Noise</button>
+        <button id="btn-pink" class="btn" type="button">Pink Noise</button>
         <button id="btn-brown" class="btn" type="button">Brown Noise</button>
-        <button id="btn-classical" class="btn" type="button">Classical</button>
+        <button id="btn-fireplace" class="btn" type="button">Fireplace</button>
+        <button id="btn-warm" class="btn" type="button">Warm Hum</button>
         <button id="btn-stop-sound" class="btn" type="button">Stop</button>
       </div>
       <label for="sound-volume" style="font-size: 0.9rem;">Volume:</label>
       <input id="sound-volume" type="range" min="0" max="1" step="0.05" value="0.3">
-      
-      <!-- Hidden YouTube Classical Stream Player -->
-      <div id="classical-player" style="display: none; margin-top: 10px;">
-        <audio controls loop style="width: 100%; border-radius: 8px;">
-          <source src="https://wikimedia.org" type="audio/ogg">
-          Your browser does not support the audio element.
-        </audio>
-      </div>
     </section>
     
     <section id="todo" class="card todo" aria-label="Your To-Do List">
