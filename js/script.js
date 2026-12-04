@@ -779,3 +779,73 @@ window.addEventListener("DOMContentLoaded", function () {
   // Load custom name (slight delay ensures your clock script sets the time greeting first)
   setTimeout(applyCustomName, 50);
 });
+
+// --- FOCUS SOUNDS (WHITE NOISE, BROWN NOISE, CLASSICAL) ---
+let audioCtx = null;
+let noiseNode = null;
+let gainNode = null;
+
+function stopAllSounds() {
+  if (noiseNode) {
+    noiseNode.stop();
+    noiseNode.disconnect();
+    noiseNode = null;
+  }
+  const classicalDiv = document.getElementById("classical-player");
+  if (classicalDiv) classicalDiv.style.display = "none";
+}
+
+function playNoise(type) {
+  stopAllSounds();
+  
+  if (!audioCtx) {
+    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  }
+  
+  const bufferSize = 2 * audioCtx.sampleRate;
+  const noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+  const output = noiseBuffer.getChannelData(0);
+  
+  let lastOut = 0.0;
+  for (let i = 0; i < bufferSize; i++) {
+    const white = Math.random() * 2 - 1;
+    if (type === "white") {
+      output[i] = white * 0.15; // Scaled down so it isn't harsh
+    } else if (type === "brown") {
+      output[i] = (lastOut + (0.02 * white)) / 1.02;
+      lastOut = output[i];
+      output[i] *= 0.8; // Boost brown noise volume slightly
+    }
+  }
+
+  noiseNode = audioCtx.createBufferSource();
+  noiseNode.buffer = noiseBuffer;
+  noiseNode.loop = true;
+
+  gainNode = audioCtx.createGain();
+  const volSlider = document.getElementById("sound-volume");
+  gainNode.gain.value = volSlider ? volSlider.value : 0.3;
+
+  noiseNode.connect(gainNode);
+  gainNode.connect(audioCtx.destination);
+  noiseNode.start(0);
+}
+
+// Button listeners
+document.getElementById("btn-white")?.addEventListener("click", () => playNoise("white"));
+document.getElementById("btn-brown")?.addEventListener("click", () => playNoise("brown"));
+
+document.getElementById("btn-classical")?.addEventListener("click", () => {
+  stopAllSounds();
+  const classicalDiv = document.getElementById("classical-player");
+  if (classicalDiv) classicalDiv.style.display = "block";
+});
+
+document.getElementById("btn-stop-sound")?.addEventListener("click", stopAllSounds);
+
+// Live volume control for white/brown noise
+document.getElementById("sound-volume")?.addEventListener("input", (e) => {
+  if (gainNode) {
+    gainNode.gain.value = e.target.value;
+  }
+});
