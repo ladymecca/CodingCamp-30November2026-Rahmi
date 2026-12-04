@@ -728,3 +728,54 @@ if (document.readyState === 'loading') {
 } else {
   initApp();
 }
+
+// --- CUSTOM NAME IN GREETING ---
+const nameForm = document.getElementById("name-form");
+const nameInput = document.getElementById("name-input");
+const greetingText = document.getElementById("greeting-text");
+
+function applyCustomName() {
+  const savedName = localStorage.getItem("customName");
+  if (savedName && greetingText) {
+    // Keeps "Good Morning/Afternoon/Evening," and replaces the name after the comma
+    const currentPrefix = greetingText.innerText.split(",")[0];
+    greetingText.innerText = `${currentPrefix}, ${savedName}`;
+  }
+}
+
+if (nameForm) {
+  nameForm.addEventListener("submit", function (e) {
+    e.preventDefault();
+    const newName = nameInput.value.trim();
+    if (newName) {
+      localStorage.setItem("customName", newName);
+      applyCustomName();
+      nameInput.value = "";
+    }
+  });
+}
+
+// --- DAY / NIGHT MODE ---
+const themeBtn = document.getElementById("theme-btn");
+
+if (themeBtn) {
+  themeBtn.addEventListener("click", function () {
+    document.body.classList.toggle("dark-mode");
+    const isDark = document.body.classList.contains("dark-mode");
+    
+    localStorage.setItem("theme", isDark ? "dark" : "light");
+    themeBtn.innerText = isDark ? "Day Mode" : "Night Mode";
+  });
+}
+
+// --- LOAD SAVED PREFERENCES ON STARTUP ---
+window.addEventListener("DOMContentLoaded", function () {
+  // Load theme
+  if (localStorage.getItem("theme") === "dark") {
+    document.body.classList.add("dark-mode");
+    if (themeBtn) themeBtn.innerText = "Day Mode";
+  }
+  
+  // Load custom name (slight delay ensures your clock script sets the time greeting first)
+  setTimeout(applyCustomName, 50);
+});
